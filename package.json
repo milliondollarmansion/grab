@@ -1,0 +1,53 @@
+{
+  "name": "grab-cli",
+  "version": "1.0.0",
+  "description": "grab - download videos and music, with a window app and a command line.",
+  "author": "grab",
+  "type": "module",
+  "main": "app/main.js",
+  "bin": {
+    "grab": "bin/grab.js"
+  },
+  "scripts": {
+    "start": "node bin/grab.js",
+    "app": "electron .",
+    "build:app": "electron-packager . grab --platform=win32 --arch=x64 --icon=assets/icon.ico --out=dist --overwrite --ignore=\"^/dist\" --ignore=\"^/downloads\"",
+    "build:msi": "electron-builder --win msi"
+  },
+  "build": {
+    "appId": "com.grab.downloader",
+    "productName": "grab",
+    "asar": false,
+    "directories": {
+      "output": "dist-msi"
+    },
+    "files": [
+      "app/**/*",
+      "bin/**/*",
+      "src/**/*",
+      "assets/icon.ico",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": "msi"
+    },
+    "msi": {
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "grab",
+      "runAfterFinish": true
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.12"
+  }
+}

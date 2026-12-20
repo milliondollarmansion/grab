@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;" />
+    <title>grab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <img class="logo" src="../assets/icon.png" alt="grab icon" />
+      <div class="title">
+        <h1>grab</h1>
+      </div>
+      <div class="status" id="status"></div>
+    </header>
+
+    <main>
+      <section id="view-home" class="view">
+        <div class="menu">
+          <button class="menu-item" id="go-install" type="button">
+            <span class="label">Install a video or audio<small id="install-note">from a link</small></span>
+            <span class="chev">&rsaquo;</span>
+          </button>
+          <button class="menu-item" id="go-ytdlp" type="button">
+            <span class="label">Install yt-dlp<small id="ytdlp-note">needed to download</small></span>
+            <span class="chev">&rsaquo;</span>
+          </button>
+          <button class="menu-item" id="go-setup" type="button">
+            <span class="label">Install ffmpeg<small id="ffmpeg-note">for audio formats and video with sound</small></span>
+            <span class="chev">&rsaquo;</span>
+          </button>
+          <button class="menu-item" id="go-settings" type="button">
+            <span class="label">Settings<small id="settings-note">save folder</small></span>
+            <span class="chev">&rsaquo;</span>
+          </button>
+          <button class="menu-item" id="do-quit" type="button">
+            <span class="label">Exit</span>
+            <span class="chev">&rsaquo;</span>
+          </button>
+        </div>
+        <div id="home-message" class="message"></div>
+      </section>
+
+      <section id="view-install" class="view hidden">
+        <button class="back" id="install-back" type="button">&larr; Back</button>
+
+        <div class="sites">
+          Paste a link from YouTube, SoundCloud, Twitter/X, Facebook, Instagram, TikTok, Vimeo, Twitch, Reddit, and more.
+        </div>
+        <textarea id="links" rows="3" spellcheck="false" placeholder="Paste a link here, or several links on separate lines"></textarea>
+
+        <div class="section-title">What do you want to save?</div>
+        <div class="choices" id="kind-choices">
+          <button type="button" data-kind="video" class="choice active">Video</button>
+          <button type="button" data-kind="audio" class="choice">Audio</button>
+        </div>
+
+        <div class="section-title" id="format-title">Video format</div>
+        <div class="choices wrap" id="format-choices"></div>
+
+        <div id="quality-block">
+          <div class="section-title" id="quality-title">Video quality</div>
+          <div class="choices wrap" id="quality-choices"></div>
+        </div>
+
+        <div class="folder-row">
+          <span class="folder-label">Save folder</span>
+          <span id="folder-path" class="folder-path"></span>
+          <button class="small-btn" id="change-folder" type="button">Change...</button>
+        </div>
+        <div id="ask-note" class="note hidden">Always ask is on: the folder picker opens when you press Start.</div>
+
+        <div class="actions">
+          <button class="primary" id="start-install" type="button">Start download</button>
+          <span id="install-state" class="install-state"></span>
+        </div>
+
+        <div id="install-result" class="result hidden">
+          <span id="install-result-text"></span>
+          <button class="small-btn" id="open-folder" type="button">Open folder</button>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view hidden">
+        <button class="back" id="settings-back" type="button">&larr; Back</button>
+
+        <h2 class="heading">Settings</h2>
+
+        <div class="card setting-block">
+          <div class="setting-name">Default save folder</div>
+          <div class="folder-path" id="settings-dir"></div>
+          <div class="actions">
+            <button class="small-btn" id="settings-pick" type="button">Choose folder...</button>
+            <span id="settings-dir-note" class="note"></span>
+          </div>
+        </div>
+
+        <div class="card setting-block">
+          <label class="toggle">
+            <input type="checkbox" id="settings-ask" />
+            <span class="switch" aria-hidden="true"></span>
+            <span>Always ask for a folder</span>
+          </label>
+          <div class="note">
+            When this is on, the folder picker opens on each download. When it is off, grab saves into the default folder without asking.
+          </div>
+        </div>
+
+        <div id="settings-message" class="message"></div>
+      </section>
+    </main>
+
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>
